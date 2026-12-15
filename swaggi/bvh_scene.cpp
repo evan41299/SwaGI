@@ -1,5 +1,13 @@
 #define TINYBVH_IMPLEMENTATION
+#if defined(_WIN32) && !defined(NOMINMAX)
+#define NOMINMAX // tinybvh's implementation includes <windows.h> under MSVC
+#endif
 #include "tinybvh/tiny_bvh.h"   // found via the SYSTEM include dir third_party/ (warnings in it are not ours)
+#ifdef _WIN32 // <windows.h> macros that collide with our names (SwagGI::RGB, near/far planes)
+#undef RGB
+#undef near
+#undef far
+#endif
 #include "bvh_scene.h"
 #include <cmath>
 #include <cstring>
