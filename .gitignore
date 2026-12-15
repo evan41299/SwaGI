@@ -1,0 +1,19 @@
+# build output
+build/
+build_*/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.ppm
+
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
+
+# runtime settings written by the example (F5)
+swaggi_settings.ini

@@ -1,0 +1,5 @@
+* text=auto
+*.glsl text eol=lf
+*.fs text eol=lf
+*.vs text eol=lf
+*.png binary

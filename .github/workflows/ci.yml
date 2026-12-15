@@ -1,0 +1,54 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gcc,   os: ubuntu-24.04,   preset: gcc-release }
+          - { name: gcc-debug, os: ubuntu-24.04, preset: gcc-debug }
+          - { name: clang, os: ubuntu-24.04,   preset: clang-release }
+          - { name: msvc,  os: windows-latest, preset: msvc-release }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+  subproject:
+    name: used as a subproject (no tests, no fetches)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consumer project
+        run: |
+          mkdir consumer && cd consumer
+          printf 'cmake_minimum_required(VERSION 3.21)\nproject(c CXX)\nadd_subdirectory(.. swaggi_sub)\nadd_executable(app main.cpp)\ntarget_link_libraries(app PRIVATE swaggi::swaggi)\n' > CMakeLists.txt
+          printf '#include "swaggi/swaggi.h"\nint main(){ swaggi_dummy: return 0; }\n' | sed 's/swaggi_dummy: //' > main.cpp
+          cmake -S . -B b -G Ninja -DCMAKE_CXX_STANDARD=23 && cmake --build b
+  example:
+    name: raylib example (compile check)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: raylib build dependencies
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libwayland-dev libxkbcommon-dev
+      - run: cmake --preset example && cmake --build --preset example
+  emscripten:
+    name: emscripten (core library, experimental)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+      - run: |
+          echo "EMSDK=$EMSDK" >> $GITHUB_ENV
+          cmake --preset emscripten && cmake --build --preset emscripten
