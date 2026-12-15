@@ -42,7 +42,7 @@ endfunction()
 swaggi_set_warnings(swaggi)
 
 # tinybvh picks SIMD kernels at compile time, so only that translation unit gets the flags.
-if(SWAGGI_ENABLE_AVX2 AND NOT EMSCRIPTEN AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64|amd64")
+if(SWAGGI_ENABLE_AVX2 AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64|amd64")
   if(MSVC)
     set_source_files_properties(swaggi/bvh_scene.cpp PROPERTIES COMPILE_OPTIONS "/arch:AVX2")
   else()

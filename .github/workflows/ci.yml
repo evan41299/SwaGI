@@ -42,13 +42,3 @@ jobs:
       - name: raylib build dependencies
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libwayland-dev libxkbcommon-dev
       - run: cmake --preset example && cmake --build --preset example
-  emscripten:
-    name: emscripten (core library, experimental)
-    runs-on: ubuntu-24.04
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: mymindstorm/setup-emsdk@v14
-      - run: |
-          echo "EMSDK=$EMSDK" >> $GITHUB_ENV
-          cmake --preset emscripten && cmake --build --preset emscripten

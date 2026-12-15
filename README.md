@@ -38,7 +38,7 @@ See [docs/INTEGRATION.md](docs/INTEGRATION.md) for the full steps.
 ```
 cmake --preset gcc-release && cmake --build --preset gcc-release && ctest --preset gcc-release
 ```
-Presets: `gcc-debug`, `gcc-release`, `clang-release`, `msvc-release`, `emscripten` (core only), `example` (raylib demo, fetches raylib 5.5).
+Presets: `gcc-debug`, `gcc-release`, `clang-release`, `msvc-release`, `example` (raylib demo, fetches raylib 5.5).
 Library targets build warning-clean under `-Wall -Wextra -Wpedantic -Wshadow -Wnon-virtual-dtor -Wold-style-cast -Woverloaded-virtual`
 (`SWAGGI_WARNINGS_AS_ERRORS=ON` in the presets); public headers are clean at C++17 through C++23.
 Options: `SWAGGI_BUILD_TESTS`, `SWAGGI_BUILD_EXAMPLE`, `SWAGGI_FETCH_RAYLIB`, `SWAGGI_ENABLE_AVX2`, `SWAGGI_WARNINGS_AS_ERRORS`.

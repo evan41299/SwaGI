@@ -1,40 +1,123 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
   "configurePresets": [
     {
-      "name": "base", "hidden": true, "generator": "Ninja",
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
-      "cacheVariables": { "CMAKE_EXPORT_COMPILE_COMMANDS": "ON", "CMAKE_CXX_STANDARD": "23", "SWAGGI_WARNINGS_AS_ERRORS": "ON", "SWAGGI_BUILD_EXAMPLE": "OFF" }
-    },
-    { "name": "gcc-debug",     "inherits": "base", "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug",   "CMAKE_CXX_COMPILER": "g++" } },
-    { "name": "gcc-release",   "inherits": "base", "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "CMAKE_CXX_COMPILER": "g++" } },
-    { "name": "clang-release", "inherits": "base", "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "CMAKE_CXX_COMPILER": "clang++" } },
-    {
-      "name": "msvc-release", "inherits": "base",
-      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "CMAKE_CXX_COMPILER": "cl" },
-      "architecture": { "value": "x64", "strategy": "external" }
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_CXX_STANDARD": "23",
+        "SWAGGI_WARNINGS_AS_ERRORS": "ON",
+        "SWAGGI_BUILD_EXAMPLE": "OFF"
+      }
     },
     {
-      "name": "emscripten", "inherits": "base",
-      "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "SWAGGI_BUILD_TESTS": "OFF", "SWAGGI_ENABLE_AVX2": "OFF" }
+      "name": "gcc-debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
     },
-    { "name": "example", "inherits": "gcc-release", "cacheVariables": { "SWAGGI_BUILD_EXAMPLE": "ON", "SWAGGI_WARNINGS_AS_ERRORS": "OFF" } }
+    {
+      "name": "gcc-release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "clang-release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "msvc-release",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "cl"
+      },
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      }
+    },
+    {
+      "name": "example",
+      "inherits": "gcc-release",
+      "cacheVariables": {
+        "SWAGGI_BUILD_EXAMPLE": "ON",
+        "SWAGGI_WARNINGS_AS_ERRORS": "OFF"
+      }
+    }
   ],
   "buildPresets": [
-    { "name": "gcc-debug",     "configurePreset": "gcc-debug" },
-    { "name": "gcc-release",   "configurePreset": "gcc-release" },
-    { "name": "clang-release", "configurePreset": "clang-release" },
-    { "name": "msvc-release",  "configurePreset": "msvc-release" },
-    { "name": "emscripten",    "configurePreset": "emscripten" },
-    { "name": "example",       "configurePreset": "example" }
+    {
+      "name": "gcc-debug",
+      "configurePreset": "gcc-debug"
+    },
+    {
+      "name": "gcc-release",
+      "configurePreset": "gcc-release"
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release"
+    },
+    {
+      "name": "msvc-release",
+      "configurePreset": "msvc-release"
+    },
+    {
+      "name": "example",
+      "configurePreset": "example"
+    }
   ],
   "testPresets": [
-    { "name": "gcc-debug",     "configurePreset": "gcc-debug",     "output": { "outputOnFailure": true } },
-    { "name": "gcc-release",   "configurePreset": "gcc-release",   "output": { "outputOnFailure": true } },
-    { "name": "clang-release", "configurePreset": "clang-release", "output": { "outputOnFailure": true } },
-    { "name": "msvc-release",  "configurePreset": "msvc-release",  "output": { "outputOnFailure": true } }
+    {
+      "name": "gcc-debug",
+      "configurePreset": "gcc-debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "gcc-release",
+      "configurePreset": "gcc-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "clang-release",
+      "configurePreset": "clang-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "msvc-release",
+      "configurePreset": "msvc-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
   ]
 }
